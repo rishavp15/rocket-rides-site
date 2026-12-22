@@ -1,6 +1,6 @@
 import React from "react";
 import { formatPublicContactValue } from "@/lib/format";
-import { ensureDatabaseSeeded, prisma } from "@/lib/prisma";
+import { DEFAULT_PLANS, DEFAULT_SETTINGS, DEFAULT_VEHICLES } from "@/lib/seed-data";
 import { LandingExperience } from "@/components/landing/LandingExperience";
 import type {
   RentalPlanRecord,
@@ -11,21 +11,34 @@ import type {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  await ensureDatabaseSeeded();
+  let vehiclesRaw: any[] = DEFAULT_VEHICLES.filter((v) => v.category === "ELECTRIC_SCOOTER");
+  let plansRaw: any[] = DEFAULT_PLANS.filter((p) => p.code === "WEEKLY" || p.code === "MONTHLY");
+  let settingsRaw: any = DEFAULT_SETTINGS;
 
-  const [vehiclesRaw, plansRaw, settingsRaw] = await Promise.all([
-    prisma.vehicle.findMany({
-      where: { category: "ELECTRIC_SCOOTER" },
-      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-    }),
-    prisma.rentalPlan.findMany({
-      where: { code: { in: ["WEEKLY", "MONTHLY"] } },
-      orderBy: { sortOrder: "asc" },
-    }),
-    prisma.siteSettings.findUnique({
-      where: { id: "default" },
-    }),
-  ]);
+  if (process.env.DATABASE_URL) {
+    try {
+      const { ensureDatabaseSeeded, prisma } = await import("@/lib/prisma");
+      await ensureDatabaseSeeded();
+      const [v, p, s] = await Promise.all([
+        prisma.vehicle.findMany({
+          where: { category: "ELECTRIC_SCOOTER" },
+          orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+        }),
+        prisma.rentalPlan.findMany({
+          where: { code: { in: ["WEEKLY", "MONTHLY"] } },
+          orderBy: { sortOrder: "asc" },
+        }),
+        prisma.siteSettings.findUnique({
+          where: { id: "default" },
+        }),
+      ]);
+      vehiclesRaw = v;
+      plansRaw = p;
+      if (s) settingsRaw = s;
+    } catch {
+      // Fallback to seed data when DB is unavailable
+    }
+  }
 
   const vehicles = vehiclesRaw as unknown as VehicleRecord[];
   const plans = plansRaw as unknown as RentalPlanRecord[];
