@@ -1,0 +1,116 @@
+export const DEFAULT_VEHICLES = [
+  {
+    slug: "scotty-volt-e1",
+    name: "Rocket Volt E1",
+    category: "ELECTRIC_SCOOTER",
+    imageUrl: "/images/vehicles/electric-scooter-volt.jpg",
+    tagline: "Long-range urban electric scooter built for full-day delivery shifts.",
+    specs: JSON.stringify([
+      "Up to 110 km Range",
+      "Fast Home & Hub Charging",
+      "Digital Speed & Battery HUD",
+      "Zero Daily Fuel Cost",
+    ]),
+    dailyPrice: null,
+    weeklyPrice: null,
+    monthlyPrice: null,
+    availability: "AVAILABLE",
+    featured: true,
+    sortOrder: 1,
+  },
+  {
+    slug: "scotty-glide-cargo-ev",
+    name: "Rocket Glide Cargo EV",
+    category: "ELECTRIC_SCOOTER",
+    imageUrl: "/images/vehicles/electric-scooter-glide.jpg",
+    tagline: "Purpose-built delivery electric scooter with heavy-duty rear carrier rack.",
+    specs: JSON.stringify([
+      "Up to 95 km Shift Range",
+      "Integrated Rear Cargo Rack",
+      "USB Phone Charge Port",
+      "Dual Hydraulic Disc Brakes",
+    ]),
+    dailyPrice: null,
+    weeklyPrice: null,
+    monthlyPrice: null,
+    availability: "AVAILABLE",
+    featured: true,
+    sortOrder: 2,
+  },
+] as const;
+
+export const DEFAULT_RENTAL_PLANS = [
+  {
+    code: "WEEKLY",
+    name: "Weekly Plan",
+    subtitle: "Flexible 7-day rental aligned with weekly delivery payouts.",
+    billingCycle: "per week",
+    price: null,
+    pricePlaceholder: "Rate on Request",
+    depositLabel: "Refundable Security Deposit",
+    features: JSON.stringify([
+      "Flexible 7-day billing aligned with weekly payouts",
+      "Routine maintenance & servicing covered",
+      "Priority vehicle replacement during repair",
+      "Easy renewal via WhatsApp or hub",
+    ]),
+    isPopular: true,
+    sortOrder: 1,
+  },
+  {
+    code: "MONTHLY",
+    name: "Monthly Plan",
+    subtitle: "Best-value plan built for full-time delivery riders.",
+    billingCycle: "per month",
+    price: null,
+    pricePlaceholder: "Rate on Request",
+    depositLabel: "Refundable Security Deposit",
+    features: JSON.stringify([
+      "Lowest effective rental cost across the fleet",
+      "Scheduled preventive servicing included",
+      "Dedicated fleet support & swap priority",
+      "Compatible with all major delivery platforms",
+    ]),
+    isPopular: false,
+    sortOrder: 2,
+  },
+] as const;
+
+export const DEFAULT_TESTIMONIALS = [
+  {
+    customerName: "Arjun K.",
+    platform: "Food Delivery Partner",
+    city: "Bengaluru",
+    avatarUrl: "/images/testimonials/rider-arjun.jpg",
+    quote:
+      "Renting an electric scooter from Rocket Rides let me start delivering within 24 hours without taking a vehicle loan. Servicing and support have been dependable.",
+    rating: 5,
+    isSample: true,
+    isPublished: true,
+    sortOrder: 1,
+  },
+  {
+    customerName: "Imran S.",
+    platform: "Quick-Commerce Partner",
+    city: "Hyderabad",
+    avatarUrl: "/images/testimonials/rider-imran.jpg",
+    quote:
+      "The Weekly Plan fits my payout cycle neatly. Having a well-maintained scooter with a proper rack helps me finish more orders each shift.",
+    rating: 5,
+    isSample: true,
+    isPublished: true,
+    sortOrder: 2,
+  },
+  {
+    customerName: "Deepa R.",
+    platform: "E-Commerce Courier",
+    city: "Pune",
+    avatarUrl: "/images/testimonials/rider-deepa.jpg",
+    quote:
+      "Verification was straightforward and transparent. Whenever my scooter needed a brake check, the hub team resolved it quickly so I did not miss work.",
+    rating: 5,
+    isSample: true,
+    isPublished: true,
+    sortOrder: 3,
+  },
+] as const;

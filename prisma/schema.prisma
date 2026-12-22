@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Vehicle {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  name         String
+  category     String    @default("ELECTRIC_SCOOTER") // ELECTRIC_SCOOTER
+  imageUrl     String
+  tagline      String
+  specs        String    // JSON string array of short spec strings
+  dailyPrice   Int?
+  weeklyPrice  Int?
+  monthlyPrice Int?
+  availability String    @default("AVAILABLE") // AVAILABLE | LIMITED | MAINTENANCE | BOOKED_OUT
+  featured     Boolean   @default(false)
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  bookings     Booking[]
+}
+
+model RentalPlan {
+  id               String   @id @default(cuid())
+  code             String   @unique // DAILY | WEEKLY | MONTHLY
+  name             String
+  subtitle         String
+  billingCycle     String
+  price            Int?
+  pricePlaceholder String
+  depositLabel     String
+  features         String   // JSON string array
+  isPopular        Boolean  @default(false)
+  sortOrder        Int      @default(0)
+  updatedAt        DateTime @updatedAt
+}
+
+model Booking {
+  id                 String   @id @default(cuid())
+  referenceCode      String   @unique
+  fullName           String
+  mobileNumber       String
+  city               String
+  vehicleId          String?
+  vehicle            Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  vehicleName        String
+  rentalDuration     String   // DAILY | WEEKLY | MONTHLY
+  deliveryPlatform   String
+  preferredStartDate String
+  status             String   @default("PENDING") // PENDING | CONFIRMED | ACTIVE | COMPLETED | CANCELLED
+  notes              String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  customerName String
+  platform     String
+  city         String
+  avatarUrl    String?
+  quote        String
+  rating       Int      @default(5)
+  isSample     Boolean  @default(true)
+  isPublished  Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSettings {
+  id              String   @id @default("default")
+  currencySymbol  String   @default("₹")
+  whatsappNumber  String   @default("919034045111")
+  phoneDisplay    String   @default("+91 90340 45111")
+  phoneHref       String   @default("+919034045111")
+  businessEmail   String   @default("rocketrides315@gmail.com")
+  businessAddress String   @default("Bengaluru Service Hub")
+  mapsQuery       String   @default("Bengaluru, India")
+  mapsEmbedNote   String   @default("Pickup and maintenance support available at our local service hub.")
+  updatedAt       DateTime @updatedAt
+}
