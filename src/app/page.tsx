@@ -1,6 +1,6 @@
 import React from "react";
 import { formatPublicContactValue } from "@/lib/format";
-import { DEFAULT_PLANS, DEFAULT_SETTINGS, DEFAULT_VEHICLES } from "@/lib/seed-data";
+import { DEFAULT_RENTAL_PLANS, DEFAULT_VEHICLES } from "@/lib/seed-data";
 import { LandingExperience } from "@/components/landing/LandingExperience";
 import type {
   RentalPlanRecord,
@@ -12,8 +12,8 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   let vehiclesRaw: any[] = DEFAULT_VEHICLES.filter((v) => v.category === "ELECTRIC_SCOOTER");
-  let plansRaw: any[] = DEFAULT_PLANS.filter((p) => p.code === "WEEKLY" || p.code === "MONTHLY");
-  let settingsRaw: any = DEFAULT_SETTINGS;
+  let plansRaw: any[] = DEFAULT_RENTAL_PLANS.filter((p) => p.code === "WEEKLY" || p.code === "MONTHLY");
+  let settingsRaw: any = null;
 
   if (process.env.DATABASE_URL) {
     try {
