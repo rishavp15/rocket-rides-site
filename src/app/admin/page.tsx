@@ -98,7 +98,7 @@ export default function AdminPortalPage() {
     );
   }
 
-  const adminPanelUrl = process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:3001/dashboard';
+  const adminPanelUrl = process.env.NEXT_PUBLIC_ADMIN_URL || '/dashboard';
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
