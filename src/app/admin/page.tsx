@@ -102,35 +102,10 @@ export default function AdminPortalPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-extrabold text-slate-900">Rocket Rides Admin</span>
-          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-            Unlocked
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <a
-            href={adminPanelUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
-          >
-            Open Fullscreen ↗
-          </a>
-          <button
-            type="button"
-            onClick={handleLock}
-            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800"
-          >
-            Lock
-          </button>
-        </div>
-      </header>
       <iframe
         src={adminPanelUrl}
         title="Rocket Rides Admin Panel"
-        className="w-full flex-1 border-0"
+        className="h-screen w-full flex-1 border-0"
       />
     </div>
   );
